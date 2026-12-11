@@ -3,7 +3,7 @@ import { useAuth } from '../features/auth/AuthProvider'
 
 export function AppShell() {
   const { profile, signOut } = useAuth()
-  return <div className="min-h-screen">
+  return <div className="min-h-screen bg-[#faf9ef]">
     <header className="border-b border-slate-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link to="/dashboard" className="font-bold tracking-tight text-blue-700">ExamPrep <span className="text-slate-900">Sprint</span></Link>

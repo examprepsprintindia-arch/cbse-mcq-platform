@@ -99,11 +99,11 @@ begin
 
   select *
   into v_attempt
-  from public.attempts
-  where student_id = auth.uid()
-    and exam_id = p_exam_id
-    and status = 'in_progress'
-  order by started_at desc
+  from public.attempts as a
+  where a.student_id = auth.uid()
+    and a.exam_id = p_exam_id
+    and a.status = 'in_progress'
+  order by a.started_at desc
   limit 1
   for update;
 

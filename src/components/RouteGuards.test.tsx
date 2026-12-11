@@ -1,9 +1,13 @@
 import '@testing-library/jest-dom/vitest'
-import { render, screen } from '@testing-library/react'
+import{cleanup,render,screen}from '@testing-library/react'
 import { Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { afterEach,describe, expect, it } from 'vitest'
 import { ProtectedRoute } from './RouteGuards'
 import { renderWithAuthState, studentProfile } from '../test/renderWithAuth'
+
+afterEach(()=>{
+  cleanup()
+})
 
 describe('ProtectedRoute', () => {
   it('redirects unauthenticated users to login', () => {

@@ -10,7 +10,7 @@ export async function fetchDashboardData(client: SupabaseClient): Promise<Dashbo
   const [subjects, exams, attempts] = await Promise.all([
     client.from('subjects').select('id, name, slug, chapters(id, name, slug, sort_order)').eq('is_published', true).order('sort_order'),
     client.from('exams').select('id, title, description, duration_seconds').eq('is_published', true).order('created_at', { ascending: false }),
-    client.from('attempts').select('id, status, score, max_score, started_at, submitted_at, exams(title)').order('started_at', { ascending: false }).limit(5),
+    client.from('attempts').select('id, status, score, max_score, started_at, submitted_at, exams(title)').order('started_at', { ascending: false }).limit(50),
   ])
   const error = subjects.error ?? exams.error ?? attempts.error
   if (error) throw error
